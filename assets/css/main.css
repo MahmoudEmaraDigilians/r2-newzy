@@ -1,0 +1,18 @@
+#site-name {
+    font-family: 'Ga Maamli', sans-serif;
+}
+
+#site-name img {
+    width: 50px;
+}
+
+h2.section-title {
+    font-family: 'Edu VIC WA NT Hand', cursive;
+}
+
+
+.match-box {    
+    border: 2px solid blue;
+    border-radius: 10px;
+    width: 90%;
+}
