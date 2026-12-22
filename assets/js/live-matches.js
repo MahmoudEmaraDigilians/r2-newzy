@@ -1,4 +1,6 @@
-function liveMatches(){
+async function liveMatches(){
+    var apiUrl = `https://allsportsapi.com/`
+    // await Fetch Weather Data from the API
     var matches = [
         { 
             id: 1, 

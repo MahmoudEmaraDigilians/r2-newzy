@@ -4,9 +4,9 @@ getNewsArticles('sports')
 getNewsArticles('entertainment')
 getNewsArticles('politics')
 
-getExchangeRates('usd')
-getExchangeRates('sar')
-getExchangeRates('gbp')
-getExchangeRates('eur')
+getExchangeRates('USD')
+getExchangeRates('SAR')
+getExchangeRates('GBP')
+getExchangeRates('EUR')
 
 liveMatches()

@@ -1,52 +1,37 @@
-function getNewsArticles(category){
-    var articles = [
-        {
-            id: 1, 
-            title: 'Article 1', 
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam similique distinctio culpa velit sequi nulla quibusdam laborum ab vitae...', 
-            imgUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL41z8zKj9O2t_FGnkO2t8hi0igGe5lYq62nwRdk-fuw&s=10',
-            createdAt: new Date('2026-12-20 13:25:19'),
-            authorName: 'Fox News',
-            authorLogo: 'https://static.vecteezy.com/system/resources/previews/067/565/499/non_2x/fox-news-channel-logo-rounded-icon-free-png.png'
-        },
-        {
-            id: 2, 
-            title: 'Article 2', 
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam similique distinctio culpa velit sequi nulla quibusdam laborum ab vitae...', 
-            imgUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL41z8zKj9O2t_FGnkO2t8hi0igGe5lYq62nwRdk-fuw&s=10',
-            createdAt: new Date('2026-12-20 13:25:19'),
-            authorName: 'BBC News',
-            authorLogo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOEGxj_WVCN1QNtYGxc-AVwwGS1Fc6KfiT2AYnNOSi5A&s=10'
-        },
-        {
-            id: 3, 
-            title: 'Article 3', 
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam similique distinctio culpa velit sequi nulla quibusdam laborum ab vitae...', 
-            imgUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL41z8zKj9O2t_FGnkO2t8hi0igGe5lYq62nwRdk-fuw&s=10',
-            createdAt: new Date('2026-12-20 13:25:19'),
-            authorName: 'CNN',
-            authorLogo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-F67n1oOdGiOuuldVaU_LJZBRJh7uXjNpiAUAQKI1EQ&s=10'
-        },
-        {
-            id: 4, 
-            title: 'Article 4', 
-            description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Ullam similique distinctio culpa velit sequi nulla quibusdam laborum ab vitae...', 
-            imgUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL41z8zKj9O2t_FGnkO2t8hi0igGe5lYq62nwRdk-fuw&s=10',
-            createdAt: new Date('2026-12-20 13:25:19'),
-            authorName: 'Extra News',
-            authorLogo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRApKi1JYI3laRk6xAXqyzAyFpZCoL37Kax46bd6ezuAg&s=10'
-        }
-    ]
+async function getNewsArticles(category){
+    var apiKey = 'd12408cdc9798e1f21180a29d2cc65c5'
+    var apiUrl = `https://gnews.io/api/v4/search?q=${category}&lang=en&apikey=${apiKey}&max=4`
+    // await Fetch Weather Data from the API
+    var response = await fetch(apiUrl)
+    var data = await response.json()
+    var articles = data.articles    
+
+    /*
+    // Convert JS Data into JSON Data
+    var jsonArticles = JSON.stringify(articles)
+    console.log(articles)
+    console.log('---------------------')
+    console.log(jsonArticles)
+    console.log('---------------------')
+    
+    // Convert JSON Data into JS Data
+    var newArticles = JSON.parse(jsonArticles)
+    console.log(newArticles)
+    */
+
 
     articles.forEach(a => {
         var article =
         `    
-        <img src="${a.imgUrl}" class="img-fluid">
+        <img src="${a.image}" class="img-fluid">
         <h3 class="h2 my-2" style="font-family: 'Edu VIC WA NT Hand', cursive;">${a.title}</h3>
         <p>${a.description}</p>
         <div class="row">
-        <p class="col-6">${a.createdAt}</p>
-        <p class="col-6 text-end"><img class="w-25" src="${a.authorLogo}"> ${a.authorName}</p>
+        <p class="col-6">${a.publishedAt}</p>
+        <p class="col-6 text-end">
+         <img class="w-25" src="https://static.vecteezy.com/system/resources/previews/067/565/499/non_2x/fox-news-channel-logo-rounded-icon-free-png.png">
+         ${a.source.name}
+         </p>
         </div>
         `
     
