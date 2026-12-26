@@ -1,5 +1,7 @@
 async function liveMatches(){
-    var apiUrl = `https://allsportsapi.com/`
+    var apiKey = '905a95de93d798cbd6c6659a8fe02818b7aa76b769b65269ca5911c07bcfe9fd' 
+    var apiUrl = `https://apiv2.allsportsapi.com/football/?met=Livescore&APIkey=${apiKey}`
+    console.log(apiUrl)
     // await Fetch Weather Data from the API
     var matches = [
         { 
